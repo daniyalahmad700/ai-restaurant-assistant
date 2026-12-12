@@ -1,0 +1,104 @@
+{
+  "restaurant": "Karachi Bites",
+  "currency": "PKR",
+  "items": [
+    {
+      "id": "b1",
+      "name": "Zinger Burger",
+      "category": "Burgers",
+      "price": 650,
+      "description": "Crispy fried chicken fillet, lettuce and mayo in a toasted sesame bun."
+    },
+    {
+      "id": "b2",
+      "name": "Beef Cheese Burger",
+      "category": "Burgers",
+      "price": 750,
+      "description": "Juicy grilled beef patty with melted cheddar, onions and house sauce."
+    },
+    {
+      "id": "b3",
+      "name": "Chicken Patty Burger",
+      "category": "Burgers",
+      "price": 500,
+      "description": "Classic spiced chicken patty with ketchup and fresh salad."
+    },
+    {
+      "id": "q1",
+      "name": "Chicken Tikka",
+      "category": "BBQ",
+      "price": 450,
+      "description": "Char-grilled chicken leg quarter marinated in smoky tikka spices."
+    },
+    {
+      "id": "q2",
+      "name": "Seekh Kebab (4 pcs)",
+      "category": "BBQ",
+      "price": 550,
+      "description": "Four juicy minced beef seekh kebabs grilled over charcoal."
+    },
+    {
+      "id": "q3",
+      "name": "Chicken Malai Boti",
+      "category": "BBQ",
+      "price": 700,
+      "description": "Creamy marinated chicken boti, grilled soft with a buttery finish."
+    },
+    {
+      "id": "r1",
+      "name": "Chicken Paratha Roll",
+      "category": "Rolls",
+      "price": 350,
+      "description": "Boneless chicken chunks, chutney and onions wrapped in a flaky paratha."
+    },
+    {
+      "id": "r2",
+      "name": "Beef Shawarma Roll",
+      "category": "Rolls",
+      "price": 400,
+      "description": "Shaved beef, garlic sauce and pickles rolled in soft pita."
+    },
+    {
+      "id": "r3",
+      "name": "Zinger Paratha Roll",
+      "category": "Rolls",
+      "price": 450,
+      "description": "Crispy zinger strips, cheese and mayo inside a warm paratha."
+    },
+    {
+      "id": "d1",
+      "name": "Soft Drink (500ml)",
+      "category": "Drinks",
+      "price": 120,
+      "description": "Chilled bottle of your favourite carbonated soft drink."
+    },
+    {
+      "id": "d2",
+      "name": "Fresh Lime Soda",
+      "category": "Drinks",
+      "price": 180,
+      "description": "Refreshing lime and soda mix, served over ice."
+    },
+    {
+      "id": "d3",
+      "name": "Sweet Lassi",
+      "category": "Drinks",
+      "price": 200,
+      "description": "Traditional chilled yogurt drink, lightly sweetened."
+    },
+    {
+      "id": "s1",
+      "name": "Chocolate Lava Cake",
+      "category": "Desserts",
+      "price": 350,
+      "description": "Warm chocolate cake with a rich molten centre."
+    },
+    {
+      "id": "s2",
+      "name": "Kheer",
+      "category": "Desserts",
+      "price": 250,
+      "description": "Creamy rice pudding with cardamom, topped with crushed nuts."
+    }
+  ]
+}

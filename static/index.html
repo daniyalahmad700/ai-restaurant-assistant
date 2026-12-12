@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Karachi Bites AI Restaurant Assistant - chat to browse the menu, check delivery and place your order." />
+  <title>Karachi Bites · AI Restaurant Assistant</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">KB</span>
+      <span class="brand-text">
+        <strong>Karachi Bites</strong>
+        <small>AI Restaurant Assistant</small>
+      </span>
+    </a>
+    <a class="admin-link" href="/admin">Owner login</a>
+  </header>
+
+  <main class="layout">
+    <section class="hero">
+      <span class="pill" id="heroPill">Open daily · 12 PM to 12 AM</span>
+      <h1>Crave it. <span>Chat it.</span> We'll grill it.</h1>
+      <p class="lede">
+        Charcoal BBQ, loaded burgers and late-night rolls. Talk to Rumi, our AI assistant,
+        in English, Urdu or Roman Urdu to explore the menu, check delivery or place an order.
+      </p>
+
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+            </svg>
+          </span>
+          <div>
+            <small>Opening hours</small>
+            <strong id="factHours">12:00 PM to 12:00 AM</strong>
+          </div>
+        </div>
+        <div class="fact">
+          <span class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7h11v9H3z" /><path d="M14 10h4l3 3v3h-7z" /><circle cx="7" cy="18" r="1.6" /><circle cx="17.5" cy="18" r="1.6" />
+            </svg>
+          </span>
+          <div>
+            <small>Delivery</small>
+            <strong id="factFee">PKR 150 · Minimum PKR 500</strong>
+          </div>
+        </div>
+        <div class="fact">
+          <span class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="6" width="19" height="12" rx="2" /><circle cx="12" cy="12" r="2.6" />
+            </svg>
+          </span>
+          <div>
+            <small>Payment</small>
+            <strong id="factPay">Cash on Delivery</strong>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-note">Delivering to <span id="factArea">Gulshan-e-Iqbal, Gulistan-e-Johar and DHA Phase 6</span>.</p>
+    </section>
+
+    <section class="chat" aria-label="Chat with the restaurant assistant">
+      <header class="chat-head">
+        <div class="avatar" aria-hidden="true">R</div>
+        <div class="chat-id">
+          <strong>Rumi</strong>
+          <span class="status">AI assistant · online</span>
+        </div>
+        <button class="ghost-btn" id="resetBtn" type="button">New chat</button>
+      </header>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <div class="quick-replies" id="quickReplies">
+        <button type="button" data-text="Show menu">Show menu</button>
+        <button type="button" data-text="Delivery info">Delivery info</button>
+        <button type="button" data-text="Place an order">Place an order</button>
+      </div>
+
+      <form class="composer" id="chatForm">
+        <textarea id="messageInput" rows="1" maxlength="2000"
+          placeholder="Ask about the menu or type your order..." autocomplete="off"></textarea>
+        <button type="submit" class="send-btn" id="sendBtn">Send</button>
+      </form>
+      <p class="chat-foot">Orders are confirmed by phone · Cash on Delivery</p>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

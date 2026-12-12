@@ -1,0 +1,11 @@
+{
+  "name": "Karachi Bites",
+  "tagline": "Charcoal BBQ, loaded burgers and late-night cravings.",
+  "opening_hours": "12:00 PM to 12:00 AM (daily)",
+  "delivery_area": "Gulshan-e-Iqbal, Gulistan-e-Johar and DHA Phase 6, Karachi",
+  "delivery_fee": 150,
+  "minimum_order": 500,
+  "payment_methods": ["Cash on Delivery"],
+  "phone": "+92 300 0000000",
+  "address": "Plot 12, Main University Road, Gulshan-e-Iqbal, Karachi"
+}

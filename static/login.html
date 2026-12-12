@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Login · Karachi Bites</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">KB</span>
+      <span class="brand-text">
+        <strong>Karachi Bites</strong>
+        <small>Owner Dashboard</small>
+      </span>
+    </a>
+    <a class="admin-link" href="/">Back to site</a>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <div class="avatar" aria-hidden="true">R</div>
+      <h1>Owner login</h1>
+      <p>Enter the admin password to view and manage incoming orders.</p>
+
+      <div class="alert" id="errorBox">Incorrect password. Please try again.</div>
+      <div class="alert" id="setupBox">
+        Admin is not configured. Add <strong>ADMIN_PASSWORD</strong> to your <strong>.env</strong> file and restart the server.
+      </div>
+
+      <form action="/admin/login" method="post">
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" id="password" required autofocus
+            autocomplete="current-password" placeholder="Enter admin password" />
+        </label>
+        <button type="submit" class="auth-btn">Sign in</button>
+      </form>
+
+      <p class="auth-note">Protected area · <a href="/">Return to the restaurant</a></p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("error") === "1") {
+        document.getElementById("errorBox").classList.add("show");
+      }
+      fetch("/api/admin/status", { headers: { Accept: "application/json" } })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (data && data.authenticated) {
+            window.location.replace("/admin");
+            return;
+          }
+          if (data && !data.configured) {
+            document.getElementById("setupBox").classList.add("show");
+          }
+        })
+        .catch(function () { /* ignore */ });
+    })();
+  </script>
+</body>
+</html>

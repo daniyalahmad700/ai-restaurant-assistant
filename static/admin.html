@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders · Karachi Bites</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">KB</span>
+      <span class="brand-text">
+        <strong>Karachi Bites</strong>
+        <small>Owner Dashboard</small>
+      </span>
+    </a>
+    <div class="admin-actions">
+      <a class="admin-link" href="/">View site</a>
+      <form action="/admin/logout" method="post" style="margin:0;">
+        <button type="submit" class="btn-secondary">Log out</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-head">
+      <div>
+        <h1>Orders</h1>
+        <p>Live feed of orders placed through the AI assistant.</p>
+      </div>
+      <div class="admin-actions">
+        <span class="refresh-pill" id="refreshPill">Loading...</span>
+        <button type="button" class="btn-secondary" id="refreshBtn">Refresh now</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <small>Total orders</small>
+        <strong id="statTotal">0</strong>
+      </div>
+      <div class="stat accent">
+        <small>New</small>
+        <strong id="statNew">0</strong>
+      </div>
+      <div class="stat">
+        <small>Preparing</small>
+        <strong id="statPreparing">0</strong>
+      </div>
+      <div class="stat green">
+        <small>Revenue (active)</small>
+        <strong id="statRevenue">PKR 0</strong>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span><strong id="orderCount">0</strong> orders shown</span>
+        <span>Auto-refresh every 15s</span>
+      </div>
+
+      <div id="tableWrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Time</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <strong>No orders yet</strong>
+        Orders placed through the chat will appear here automatically.
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

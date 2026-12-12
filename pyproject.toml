@@ -1,0 +1,12 @@
+[project]
+name = "ai-restaurant-assistant"
+version = "1.0.0"
+description = "Goala-style AI restaurant chatbot with admin dashboard, powered by FastAPI + Google Gemini."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.166.0",
+    "google-genai>=3.9.0",
+    "python-dotenv>=1.2.4",
+    "uvicorn>=0.56.0",
+]
