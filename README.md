@@ -15,7 +15,7 @@
 
 ## 📌 The Problem
 
-Restaurants and cafes answer the same questions all day: *"What is on the menu?", "What is the delivery fee?", "Are you open now?"*. Taking orders over phone or chat is slow and mistakes in totals or addresses are common.
+Restaurants and cafes answer the same questions all day: *"What is on the menu?", "What is the delivery fee?", "Are you open now?"*. Taking orders over phone or chat is slow, and mistakes in totals or addresses are common.
 
 ## ✅ The Solution
 
@@ -42,19 +42,11 @@ The demo uses a sample restaurant called **Karachi Bites**. To use it for anothe
 
 ### 🛡️ Reliability and safety
 
-- **Server-side validation:** every item and quantity is checked against the menu and the total is calculated by the server, never by the AI
+- **Server-side validation:** every item and quantity is checked against the menu, and the total is calculated by the server, never by the AI
 - **No made-up answers:** if something is not in the menu data, the bot says so
 - **Retry and fallback models:** if the AI service is busy or slow, the app retries and then switches to backup models
 - **Friendly errors:** customers never see stack traces
-- **Secrets stay out of code:** API key and admin password live in a `.env` file that is never committed
-
----
-
-## 🖼️ Screenshots
-
-| Customer chat | Admin dashboard |
-|---|---|
-| ![Chat](docs/screenshots/chat.png) | ![Admin](docs/screenshots/admin.png) |
+- **Secrets stay out of code:** the API key and admin password live in a `.env` file that is never committed
 
 ---
 
@@ -69,3 +61,105 @@ The demo uses a sample restaurant called **Karachi Bites**. To use it for anothe
 | Package manager | uv |
 
 Everything used in this project is free.
+
+---
+
+## 🚀 Getting Started
+
+### 1. Requirements
+
+- Python 3.11 or newer
+- [uv](https://docs.astral.sh/uv/)
+- A free Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey)
+
+### 2. Install
+
+```bash
+git clone https://github.com/daniyalahmad700/ai-restaurant-assistant.git
+cd ai-restaurant-assistant
+uv sync
+```
+
+### 3. Configure
+
+Copy `.env.example` to `.env` and fill in your values:
+
+```env
+GEMINI_API_KEY=your-gemini-api-key
+GEMINI_MODEL=gemini-3.5-flash-lite
+ADMIN_PASSWORD=choose-a-strong-password
+```
+
+Optional backup models, tried in order if the main model fails:
+
+```env
+GEMINI_FALLBACK_MODELS=gemini-3.5-flash-lite,gemini-2.5-flash
+```
+
+> Model names change over time. Check Google AI Studio for the free-tier models available to your account.
+
+### 4. Run
+
+```bash
+uv run uvicorn app.main:app --reload
+```
+
+On Windows you can also double-click `start-app.bat`.
+
+Then open:
+
+- Customer chat: http://127.0.0.1:8000/
+- Owner dashboard: http://127.0.0.1:8000/admin
+
+---
+
+## 🔁 Use it for another restaurant
+
+Edit these two files, nothing else is required:
+
+- `data/menu.json` — items, categories, prices
+- `data/restaurant.json` — name, opening hours, delivery area, delivery fee, minimum order, payment methods
+
+---
+
+## 📁 Project Structure
+
+```
+ai-restaurant-assistant/
+├── app/
+│   ├── main.py        # API routes and admin
+│   ├── ai.py          # Gemini calls, retry and fallback logic
+│   ├── db.py          # SQLite orders
+│   └── config.py      # Settings
+├── data/
+│   ├── menu.json
+│   └── restaurant.json
+├── static/            # Chat page, admin dashboard, CSS, JS
+├── .env.example
+└── pyproject.toml
+```
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] WhatsApp integration
+- [ ] Online payments
+- [ ] Persistent cloud database
+- [ ] Order notifications for the owner
+- [ ] Multi-restaurant support
+
+---
+
+## 👤 Author
+
+**Daniyal Ahmad**
+GitHub: [@daniyalahmad700](https://github.com/daniyalahmad700)
+
+---
+
+<div align="center">
+
+*Built as part of a weekly series of real-world AI projects.*
+
+</div>
